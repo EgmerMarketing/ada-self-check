@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free ADA Website Self-Assessment | Egmer Marketing</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #222;
+      background: #f7f7f7;
+      line-height: 1.6;
+    }
+
+    a { color: #1e3a5f; }
+    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid #c9a84c;
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    header {
+      background: #1e3a5f;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    header .brand {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #c9a84c;
+      margin-bottom: 0.25rem;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      font-size: 1rem;
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .progress-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 12px;
+      background: #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1e3a5f, #c9a84c);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a5f;
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* Main */
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-bottom: 3px solid #c9a84c;
+      padding-bottom: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Checklist item */
+    .check-item {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .check-item.checked {
+      background: #fdf6e3;
+      border-color: #c9a84c;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: #1e3a5f;
+      cursor: pointer;
+    }
+    .check-item .item-content {
+      flex: 1;
+    }
+    .check-item .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+      cursor: pointer;
+    }
+    .check-item .item-explain {
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .check-item .item-why {
+      font-size: 0.8rem;
+      color: #1e3a5f;
+      margin-top: 0.25rem;
+      font-style: italic;
+    }
+
+    /* Score */
+    .score-area {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 2rem;
+    }
+    .score-area h2 {
+      font-size: 1.25rem;
+      color: #1e3a5f;
+      margin-bottom: 0.75rem;
+    }
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    .badge-high { background: #fde8e8; color: #b91c1c; }
+    .badge-moderate { background: #fef3c7; color: #92400e; }
+    .badge-low { background: #d1fae5; color: #065f46; }
+    .badge-excellent { background: #d1fae5; color: #065f46; border: 2px solid #065f46; }
+
+    /* Lead form */
+    .lead-section {
+      background: #1e3a5f;
+      color: #fff;
+      border-radius: 12px;
+      padding: 2rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .lead-section h2 {
+      font-size: 1.25rem;
+      color: #c9a84c;
+      margin-bottom: 0.5rem;
+    }
+    .lead-section p {
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      opacity: 0.9;
+    }
+    .lead-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .lead-form label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .lead-form input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .lead-form button {
+      background: #c9a84c;
+      color: #1e3a5f;
+      border: none;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lead-form button:hover { background: #b89640; }
+    .lead-smallprint {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+    }
+    .thank-you p {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e3a5f;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.8rem;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    /* Print */
+    @media print {
+      .progress-wrap, .lead-section, footer { display: none; }
+      body { background: #fff; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #1e3a5f; }
+      header .brand { color: #1e3a5f; }
+      .check-item { break-inside: avoid; border: 1px solid #ccc; }
+      .check-item.checked { background: #f5f5f5; }
+      .score-area { break-inside: avoid; }
+      .badge { border: 1px solid currentColor; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Egmer Marketing | Free ADA Self-Assessment</div>
+  <h1>Is Your Website ADA Compliant?</h1>
+  <p>Check the items below to identify common accessibility issues on your site. Takes about 5 minutes.</p>
+</header>
+
+<div class="progress-wrap" role="region" aria-label="Assessment progress">
+  <div class="progress-inner">
+    <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="25">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText" aria-live="polite">0%</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Section 1 -->
+  <section class="section">
+    <h2 class="section-title">1. Images &amp; Media</h2>
+
+    <div class="check-item">
+      <input type="checkbox" id="c1" aria-labelledby="t1">
+      <div class="item-content">
+        <div class="item-title" id="t1">Every image has descriptive alt text</div>
+        <div class="item-explain">Alt text should describe the image's content or purpose — not be a filename like "image1.jpg."</div>
+        <div class="item-why">Why: Screen readers read alt text aloud so blind users understand your visual content.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c2" aria-labelledby="t2">
+      <div class="item-content">
+        <div class="item-title" id="t2">Decorative images have empty alt=""</div>
+        <div class="item-explain">Images that are purely decorative (borders, spacers) should have alt="" so screen readers skip them.</div>
+        <div class="item-why">Why: Without empty alt, screen readers announce the filename, creating a confusing experience.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c3" aria-labelledby="t3">
+      <div class="item-content">
+        <div class="item-title" id="t3">Videos have captions or transcripts</div>
+        <div class="item-explain">All video content should have synchronized captions or a full text transcript available.</div>
+        <div class="item-why">Why: Deaf or hard-of-hearing users rely on captions to access video content.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c4" aria-labelledby="t4">
+      <div class="item-content">
+        <div class="item-title" id="t4">Audio has text alternatives</div>
+        <div class="item-explain">Podcasts, audio clips, or voiceovers should have a transcript or text summary.</div>
+        <div class="item-why">Why: Users who are deaf or in quiet environments need a text version of audio content.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c5" aria-labelledby="t5">
+      <div class="item-content">
+        <div class="item-title" id="t5">Infographics have text descriptions</div>
+        <div class="item-explain">Complex images like charts or infographics should have a long text description nearby or linked.</div>
+        <div class="item-why">Why: Alt text alone can't convey complex data — a text description makes it accessible to all.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section">
+    <h2 class="section-title">2. Color &amp; Contrast</h2>
+
+    <div class="check-item">
+      <input type="checkbox" id="c6" aria-labelledby="t6">
+      <div class="item-content">
+        <div class="item-title" id="t6">Body text has 4.5:1 contrast ratio minimum</div>
+        <div class="item-explain">Normal-sized text must have sufficient contrast against its background color.</div>
+        <div class="item-why">Why: Low contrast makes text hard or impossible to read for users with low vision.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c7" aria-labelledby="t7">
+      <div class="item-content">
+        <div class="item-title" id="t7">Large text (18pt+) has 3:1 contrast ratio minimum</div>
+        <div class="item-explain">Headlines and large text have a slightly lower contrast requirement but still need to be readable.</div>
+        <div class="item-why">Why: Larger text is easier to see, so the threshold is lower, but it still must be clear.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c8" aria-labelledby="t8">
+      <div class="item-content">
+        <div class="item-title" id="t8">Color is not the only way information is conveyed</div>
+        <div class="item-explain">Don't rely on color alone to indicate errors, required fields, or status (use icons or text too).</div>
+        <div class="item-why">Why: Color-blind users can't distinguish red from green — they need additional cues.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c9" aria-labelledby="t9">
+      <div class="item-content">
+        <div class="item-title" id="t9">Focus indicators are visible (keyboard navigation)</div>
+        <div class="item-explain">When pressing Tab, the focused element should have a clear visible outline or highlight.</div>
+        <div class="item-why">Why: Keyboard users need to see which element they're on — removing outlines blocks them.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c10" aria-labelledby="t10">
+      <div class="item-content">
+        <div class="item-title" id="t10">Links are distinguishable from body text</div>
+        <div class="item-explain">Links should be underlined or otherwise visually distinct — not differentiated by color alone.</div>
+        <div class="item-why">Why: Color-blind users may not see a color difference between link text and normal text.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section">
+    <h2 class="section-title">3. Navigation &amp; Structure</h2>
+
+    <div class="check-item">
+      <input type="checkbox" id="c11" aria-labelledby="t11">
+      <div class="item-content">
+        <div class="item-title" id="t11">Site can be navigated using keyboard only</div>
+        <div class="item-explain">Every interactive element (links, buttons, forms) must be reachable and operable with just the Tab and Enter keys.</div>
+        <div class="item-why">Why: Many users with motor disabilities cannot use a mouse and rely on keyboard navigation.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c12" aria-labelledby="t12">
+      <div class="item-content">
+        <div class="item-title" id="t12">Skip-to-main-content link exists</div>
+        <div class="item-explain">A hidden link at the top of the page lets keyboard users skip past the navigation to the main content.</div>
+        <div class="item-why">Why: Without it, keyboard users must tab through every nav link on every page load.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c13" aria-labelledby="t13">
+      <div class="item-content">
+        <div class="item-title" id="t13">Page has a single H1 that describes the page</div>
+        <div class="item-explain">Each page should have exactly one H1 heading that clearly states what the page is about.</div>
+        <div class="item-why">Why: Screen reader users navigate by headings — the H1 tells them they've reached the right page.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c14" aria-labelledby="t14">
+      <div class="item-content">
+        <div class="item-title" id="t14">Heading structure is logical (H1 → H2 → H3)</div>
+        <div class="item-explain">Headings should follow a hierarchical order without skipping levels (e.g., don't jump from H1 to H4).</div>
+        <div class="item-why">Why: Screen readers use heading levels to build a page outline — skipping levels breaks this.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c15" aria-labelledby="t15">
+      <div class="item-content">
+        <div class="item-title" id="t15">Page title describes the content</div>
+        <div class="item-explain">The &lt;title&gt; tag in your HTML should clearly describe the page (e.g., "Contact Us | Your Business").</div>
+        <div class="item-why">Why: The title is the first thing a screen reader announces and what appears in browser tabs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="section">
+    <h2 class="section-title">4. Forms &amp; Interactive Elements</h2>
+
+    <div class="check-item">
+      <input type="checkbox" id="c16" aria-labelledby="t16">
+      <div class="item-content">
+        <div class="item-title" id="t16">Every form field has a visible label</div>
+        <div class="item-explain">Each input must have a visible &lt;label&gt; element — placeholder text alone is not sufficient.</div>
+        <div class="item-why">Why: Labels tell screen readers what each field is for and remain visible while typing.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c17" aria-labelledby="t17">
+      <div class="item-content">
+        <div class="item-title" id="t17">Required fields are marked (not just with color)</div>
+        <div class="item-explain">Use an asterisk, the word "required," or an icon — not just a red border — to mark required fields.</div>
+        <div class="item-why">Why: Color-only indicators are invisible to color-blind and screen reader users.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c18" aria-labelledby="t18">
+      <div class="item-content">
+        <div class="item-title" id="t18">Error messages describe how to fix the problem</div>
+        <div class="item-explain">Instead of "Invalid input," say "Please enter a valid email address (e.g., name@example.com)."</div>
+        <div class="item-why">Why: Vague errors frustrate all users and are especially confusing for assistive technology users.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c19" aria-labelledby="t19">
+      <div class="item-content">
+        <div class="item-title" id="t19">Buttons have descriptive text</div>
+        <div class="item-explain">Use labels like "Add to Cart" or "Send Message" instead of generic "Click here" or "Submit."</div>
+        <div class="item-why">Why: Screen reader users often navigate by buttons — descriptive labels provide context.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c20" aria-labelledby="t20">
+      <div class="item-content">
+        <div class="item-title" id="t20">Timeout warnings give users time to respond</div>
+        <div class="item-explain">If a session or form times out, warn users and let them extend the time before data is lost.</div>
+        <div class="item-why">Why: Users with disabilities may need extra time to complete tasks.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="section">
+    <h2 class="section-title">5. Links &amp; Language</h2>
+
+    <div class="check-item">
+      <input type="checkbox" id="c21" aria-labelledby="t21">
+      <div class="item-content">
+        <div class="item-title" id="t21">Links describe their destination</div>
+        <div class="item-explain">Use descriptive link text like "View pricing plans" instead of "click here" or "read more."</div>
+        <div class="item-why">Why: Screen reader users often pull up a list of links — "click here" gives no context.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c22" aria-labelledby="t22">
+      <div class="item-content">
+        <div class="item-title" id="t22">Page language is set in HTML</div>
+        <div class="item-explain">Your HTML tag should include a language attribute, e.g., &lt;html lang="en"&gt;.</div>
+        <div class="item-why">Why: Screen readers use the lang attribute to select the correct pronunciation engine.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c23" aria-labelledby="t23">
+      <div class="item-content">
+        <div class="item-title" id="t23">External links open with warning or in same tab</div>
+        <div class="item-explain">If links open in a new tab, indicate it visually and in the link text (e.g., "opens in new tab").</div>
+        <div class="item-why">Why: Unexpected new tabs disorient screen reader and keyboard users.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c24" aria-labelledby="t24">
+      <div class="item-content">
+        <div class="item-title" id="t24">No content flashes more than 3 times per second</div>
+        <div class="item-explain">Avoid rapidly flashing or strobing animations anywhere on your site.</div>
+        <div class="item-why">Why: Flashing content can trigger seizures in people with photosensitive epilepsy.</div>
+      </div>
+    </div>
+
+    <div class="check-item">
+      <input type="checkbox" id="c25" aria-labelledby="t25">
+      <div class="item-content">
+        <div class="item-title" id="t25">PDF files have selectable text</div>
+        <div class="item-explain">PDFs on your site should contain real text (not scanned images) so text can be selected and copied.</div>
+        <div class="item-why">Why: Image-only PDFs are completely invisible to screen readers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Score -->
+  <section class="score-area" id="scoreArea" aria-live="polite">
+    <h2>Your Score</h2>
+    <div class="score-number"><span id="scoreCount">0</span> / 25</div>
+    <div id="badgeWrap"></div>
+  </section>
+
+  <!-- Lead capture -->
+  <section class="lead-section" id="leadSection">
+    <h2>Want a Professional Audit?</h2>
+    <p>Our team will review your actual website and give you a prioritized fix list — free, no strings attached.</p>
+    <div id="leadFormWrap">
+      <form class="lead-form" id="leadForm" novalidate>
+        <div>
+          <label for="leadName">Name *</label>
+          <input type="text" id="leadName" name="name" required placeholder="Jane Smith">
+        </div>
+        <div>
+          <label for="leadUrl">Business Website URL *</label>
+          <input type="url" id="leadUrl" name="website" required placeholder="https://yourbusiness.com">
+        </div>
+        <div>
+          <label for="leadEmail">Email *</label>
+          <input type="email" id="leadEmail" name="email" required placeholder="jane@yourbusiness.com">
+        </div>
+        <button type="submit">Get My Free Audit</button>
+      </form>
+      <div class="lead-smallprint">Egmer Marketing | Kansas City, KS | egmermarketing.com</div>
+    </div>
+    <div class="thank-you" id="thankYou">
+      <p>Thank you! We will be in touch within 1 business day!</p>
+      <div class="lead-smallprint" style="margin-top:0.75rem;">Egmer Marketing | Kansas City, KS | egmermarketing.com</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>This checklist covers common WCAG 2.1 AA criteria. A professional audit covers 50+ additional criteria.</p>
+  <p>&copy; 2026 Egmer Marketing | egmermarketing.com</p>
+</footer>
+
+<script>
+  (function () {
+    var total = 25;
+    var checkboxes = [];
+    for (var i = 1; i <= total; i++) {
+      checkboxes.push(document.getElementById('c' + i));
+    }
+
+    var progressFill = document.getElementById('progressFill');
+    var progressText = document.getElementById('progressText');
+    var progressBar = document.querySelector('.progress-bar');
+    var scoreCount = document.getElementById('scoreCount');
+    var badgeWrap = document.getElementById('badgeWrap');
+
+    function update() {
+      var checked = 0;
+      for (var i = 0; i < checkboxes.length; i++) {
+        var item = checkboxes[i].closest('.check-item');
+        if (checkboxes[i].checked) {
+          checked++;
+          item.classList.add('checked');
+        } else {
+          item.classList.remove('checked');
+        }
+      }
+
+      var pct = Math.round((checked / total) * 100);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = pct + '%';
+      progressBar.setAttribute('aria-valuenow', checked);
+
+      scoreCount.textContent = checked;
+
+      var label, cls;
+      if (checked >= 24) {
+        label = 'Excellent';
+        cls = 'badge-excellent';
+      } else if (checked >= 18) {
+        label = 'Low Risk';
+        cls = 'badge-low';
+      } else if (checked >= 11) {
+        label = 'Moderate Risk';
+        cls = 'badge-moderate';
+      } else {
+        label = 'High Risk';
+        cls = 'badge-high';
+      }
+      badgeWrap.innerHTML = '<span class="badge ' + cls + '">' + label + '</span>';
+    }
+
+    for (var i = 0; i < checkboxes.length; i++) {
+      checkboxes[i].addEventListener('change', update);
+    }
+
+    // Clicking the title toggles the checkbox
+    var titles = document.querySelectorAll('.item-title');
+    for (var j = 0; j < titles.length; j++) {
+      (function (title) {
+        title.addEventListener('click', function () {
+          var cb = title.closest('.check-item').querySelector('input[type="checkbox"]');
+          cb.checked = !cb.checked;
+          update();
+        });
+      })(titles[j]);
+    }
+
+    update();
+
+    // Lead form
+    var leadForm = document.getElementById('leadForm');
+    var leadFormWrap = document.getElementById('leadFormWrap');
+    var thankYou = document.getElementById('thankYou');
+
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('leadName').value.trim();
+      var url = document.getElementById('leadUrl').value.trim();
+      var email = document.getElementById('leadEmail').value.trim();
+
+      if (!name || !url || !email) return;
+
+      leadFormWrap.style.display = 'none';
+      thankYou.style.display = 'block';
+    });
+  })();
+</script>
+
+</body>
+</html>
